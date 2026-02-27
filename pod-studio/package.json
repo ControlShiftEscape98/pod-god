@@ -1,0 +1,70 @@
+{
+  "name": "pod-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nova Logic Studio - Print On Demand Automation Command Center",
+  "author": "Nova Logic",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node node_modules/next/dist/bin/next dev -p 3001",
+    "build": "node node_modules/next/dist/bin/next build",
+    "start": "node node_modules/next/dist/bin/next start -p 3001",
+    "lint": "node node_modules/next/dist/bin/next lint",
+    "electron:dev": "electron .",
+    "dist": "npm run build && npx @electron/rebuild -f -w better-sqlite3 && mkdir -p .next/standalone/.next/static && cp -rv .next/static .next/standalone/.next/ && cp -rv public .next/standalone/ && mkdir -p .next/standalone/node_modules/better-sqlite3/build/Release && cp -f node_modules/better-sqlite3/build/Release/better_sqlite3.node .next/standalone/node_modules/better-sqlite3/build/Release/better_sqlite3.node && cp .env .next/standalone/.env && electron-builder"
+  },
+  "build": {
+    "appId": "com.novalogic.studio",
+    "productName": "Nova Logic Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      ".next/standalone/**/*",
+      "public/**/*",
+      "tools/**/*",
+      "output/**/*",
+      "service-account.json",
+      "gmail_credentials.json",
+      "token.json",
+      ".env"
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "target": [
+        "dir"
+      ],
+      "icon": "public/icon.icns"
+    },
+    "asar": false
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@anthropic-ai/vertex-sdk": "^0.14.4",
+    "better-sqlite3": "^11.6.0",
+    "google-auth-library": "^10.6.1",
+    "next": "^16.1.6",
+    "openai": "^4.77.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/next": "^8.0.7",
+    "@types/node": "^20",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "autoprefixer": "^10.4.20",
+    "electron": "^34.0.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.21",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  }
+}
